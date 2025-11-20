@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Car Added</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{--bg:#fbfdff;--card:#fff;--accent:#2563eb;--muted:#6b7280;--radius:12px;font-family:Inter,system-ui;}
+    body{background:var(--bg); margin:0;color:#0b1220;}
+    .wrap{max-width:700px;margin:48px auto;padding:18px;}
+    .card{background:var(--card);padding:24px;border-radius:var(--radius);box-shadow:0 8px 20px rgba(2,6,23,0.05);text-align:center;}
+    .title{font-weight:700;color:var(--accent);font-size:18px;}
+    .links{margin-top:16px;}
+    .links a{margin:0 8px;color:#0b1220;text-decoration:none;padding:8px 12px;border-radius:8px;border:1px solid #eef6ff;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="title" th:text="${msg}">Car added successfully!</div>
+      <div style="color:var(--muted);margin-top:8px">You can add more cars or return to admin area.</div>
+
+      <div class="links">
+        <a th:href="@{/admin/home}">Admin Home</a> |
+        <a th:href="@{/}">Home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Customer Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    :root{--bg:#f4f6fb;--card:#fff;--accent:#2563eb;--muted:#6b7280;--radius:12px;font-family:Inter,system-ui,-apple-system;}
+    body{background:var(--bg);margin:0;color:#0b1220;}
+    .center{max-width:420px;margin:64px auto;padding:18px;}
+    .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 8px 28px rgba(2,6,23,0.06);}
+    h2{margin:0 0 8px;color:var(--accent);}
+    .muted{color:var(--muted);margin-bottom:16px;}
+    label{display:block;font-size:14px;color:#374151;margin-bottom:6px;}
+    input[type="text"], input[type="password"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:12px;font-size:14px;}
+    .btn{width:100%;padding:10px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-weight:600;cursor:pointer;}
+    .links{margin-top:12px;text-align:center;font-size:14px;color:var(--muted);}
+    .error{color:#ef4444;margin-top:8px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div class="card">
+      <h2>Customer Login</h2>
+      <div class="muted">Sign in to continue</div>
+
+      <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+
+        <button type="submit" class="btn">Sign In</button>
+
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+      </form>
+
+      <div class="links">
+        <a th:href="@{/register}">Need an account? Register</a> • <a th:href="@{/}">Back</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

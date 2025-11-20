@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Customer Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#fff; --accent:#2563eb; --muted:#6b7280; --radius:12px;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    }
+    body{background:var(--bg);margin:0;color:#0b1220;}
+    .wrap{max-width:900px;margin:36px auto;padding:18px;}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    .brand{font-weight:700;color:var(--accent);font-size:20px;}
+    .sub{color:var(--muted);font-size:13px;}
+    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(2,6,23,0.04);}
+    .greet{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+    .username{color:#0f172a;font-weight:600;}
+    .grid{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
+    .tile{flex:1;min-width:200px;padding:18px;border-radius:10px;border:1px solid #edf2f7;background:linear-gradient(180deg,#fff,#fbfdff);text-align:center;}
+    .tile h3{margin:0 0 8px;font-size:16px;}
+    .tile p{color:var(--muted);margin:0 0 12px;font-size:14px;}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;}
+    .footer{margin-top:14px;color:var(--muted);font-size:13px;}
+    .signout{color:var(--muted);text-decoration:none;margin-left:10px;font-size:14px;}
+    @media (max-width:640px){
+      .greet{flex-direction:column;align-items:flex-start;gap:8px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">CarMart</div>
+        <div class="sub">Find and book your next car</div>
+      </div>
+      <div>
+        <a th:href="@{/}" style="color:var(--muted);text-decoration:none;margin-right:12px">Home</a>
+        <a th:href="@{/customer/logout}" class="signout">Logout</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="greet">
+        <div>
+          <div style="font-size:18px;font-weight:700">Welcome</div>
+          <div class="username" th:text="${username != null ? username : 'Customer'}">Customer</div>
+        </div>
+        <div style="text-align:right;color:var(--muted);font-size:13px">Choose a search option below</div>
+      </div>
+
+      <div class="grid">
+        <div class="tile">
+          <h3>Search by Brand</h3>
+          <p>Choose a manufacturer and browse available models.</p>
+          <a class="btn" th:href="@{/customer/search/brand}">Search by Brand</a>
+        </div>
+
+        <div class="tile">
+          <h3>Search by Price</h3>
+          <p>Find cars either below or above ₹5,00,000.</p>
+          <a class="btn" th:href="@{/customer/search/price}">Search by Price</a>
+        </div>
+      </div>
+
+      <div class="footer">
+        Tip: select a car and click Book to complete a reservation.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

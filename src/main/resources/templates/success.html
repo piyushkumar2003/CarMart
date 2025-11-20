@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Booking Success</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    :root{--bg:#fbfdff;--card:#fff;--accent:#10b981;--muted:#6b7280;--radius:12px;font-family:Inter,system-ui,-apple-system;}
+    body{background:var(--bg);margin:0;color:#0b1220;}
+    .wrap{max-width:720px;margin:48px auto;padding:18px;}
+    .card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.06);text-align:center;}
+    .title{font-size:20px;font-weight:800;color:var(--accent);}
+    .sub{color:var(--muted);margin-top:10px;}
+    .details{margin-top:18px;font-weight:600;}
+    .links{margin-top:20px;}
+    .links a{margin:0 8px;color:#0b1220;text-decoration:none;padding:8px 12px;border:1px solid #eef6ff;border-radius:8px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="title" th:text="'Congrats ' + ${name} + ', you have successfully booked ' + ${modelName} + ' by ' + ${brand} + '!!'">
+        Congrats — booking successful!
+      </div>
+      <div class="sub">Thank you for booking with CarMart. Your reservation has been recorded.</div>
+
+      <div class="details">
+        <div><strong th:text="${brand}">Brand</strong> — <span th:text="${modelName}">Model</span></div>
+      </div>
+
+      <div class="links">
+        <a th:href="@{/customer/home}">Back to Customer Home</a>
+        <a th:href="@{/}">Public Home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

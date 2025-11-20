@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>User Registration</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    :root{--bg:#f4f6fb;--card:#fff;--accent:#10b981;--muted:#6b7280;--radius:12px;font-family:Inter,system-ui,-apple-system;}
+    body{background:var(--bg);margin:0;color:#0b1220;}
+    .center{max-width:520px;margin:48px auto;padding:18px;}
+    .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 8px 28px rgba(2,6,23,0.06);}
+    h2{margin:0 0 8px;color:var(--accent);}
+    label{display:block;font-size:14px;color:#374151;margin:10px 0 6px;}
+    input[type="text"], input[type="email"], input[type="password"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:6px;font-size:14px;}
+    .btn{width:100%;padding:10px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-weight:600;cursor:pointer;margin-top:12px;}
+    .links{margin-top:12px;text-align:center;color:var(--muted);}
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div class="card">
+      <h2>Create account</h2>
+      <div style="color:var(--muted);margin-bottom:12px">Register to save bookings and preferences</div>
+
+      <form th:action="@{/register}" th:object="${user}" method="post">
+        <label for="name">Name</label>
+        <input id="name" type="text" th:field="*{name}" required />
+
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" required />
+
+        <label for="username">Username</label>
+        <input id="username" type="text" th:field="*{username}" required />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" th:field="*{password}" required />
+
+        <button type="submit" class="btn">Register</button>
+      </form>
+
+      <div class="links">
+        <a th:href="@{/}">Back</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

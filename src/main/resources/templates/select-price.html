@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Select Price Range</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    :root{--bg:#f6f8fb;--card:#fff;--accent:#2563eb;--muted:#6b7280;--radius:12px;font-family:Inter,system-ui,-apple-system;}
+    body{background:var(--bg);margin:0;color:#0b1220;}
+    .wrap{max-width:720px;margin:28px auto;padding:18px;}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+    h2{margin:0;color:var(--accent);}
+    .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(2,6,23,0.04);text-align:center;}
+    .btn{padding:12px 18px;margin:10px;border-radius:10px;background:var(--accent);color:#fff;border:none;font-weight:700;cursor:pointer;min-width:220px;}
+    .note{color:var(--muted);margin-top:12px;}
+    @media (max-width:560px){ .btn{min-width:unset;width:100%} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h2>Search Cars by Price</h2>
+        <div style="color:var(--muted);font-size:13px">Choose a price bucket</div>
+      </div>
+      <div>
+        <a th:href="@{/customer/home}" style="color:var(--muted);text-decoration:none;margin-right:12px">Back</a>
+        <a th:href="@{/}" style="color:var(--muted);text-decoration:none">Home</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <form th:action="@{/customer/search/price}" method="post">
+        <button type="submit" name="range" value="less" class="btn">Cars below ₹ 5,00,000</button>
+        <button type="submit" name="range" value="more" class="btn">Cars ₹ 5,00,000 &amp; above</button>
+      </form>
+
+      <div class="note">Tip: use price search to quickly filter within your budget.</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{--bg:#f6f7fb;--card:#fff;--accent:#2563eb;--muted:#6b7280;--radius:12px;font-family:Inter,system-ui,-apple-system;}
+    body{background:var(--bg); margin:0; color:#0f172a;}
+    .wrap{max-width:980px; margin:32px auto; padding:18px;}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    .brand{font-weight:700;color:var(--accent);font-size:20px;}
+    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.06);}
+    .grid{display:flex;gap:12px;flex-wrap:wrap;}
+    .tile{flex:1;min-width:220px;padding:18px;border-radius:10px;border:1px solid #edf2f7;background:linear-gradient(180deg,#fff,#fbfdff);text-align:center;}
+    .tile a{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;}
+    footer{margin-top:16px;color:var(--muted);font-size:14px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">CarMart — Admin</div>
+        <div style="color:var(--muted)">Manage inventory and system settings</div>
+      </div>
+      <div>
+        <a th:href="@{/}" style="color:var(--muted);text-decoration:none;margin-right:12px">Public Home</a>
+        <a th:href="@{/admin/logout}" style="color:var(--muted);text-decoration:none">Logout</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div style="margin-bottom:10px;font-weight:600">Admin Actions</div>
+      <div class="grid">
+        <div class="tile">
+          <h3 style="margin:0 0 8px">Add Car</h3>
+          <p style="color:var(--muted);margin:0 0 12px">Create new car entries visible to customers.</p>
+          <a th:href="@{/admin/car/add}">Add Car</a>
+        </div>
+
+        <div class="tile">
+          <h3 style="margin:0 0 8px">Modify Car</h3>
+          <p style="color:var(--muted);margin:0 0 12px">Edit or delete cars.</p>
+          <a th:href="@{/admin/car/modify}">Modify</a>
+        </div>
+      </div>
+
+      <footer>
+        Tip: use the "Add Car" workflow to seed new inventory that customers can search and book.
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
